@@ -1,1 +1,611 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#eaf6f5">
 
+  <title>KI T TOI — Jouons ensemble</title>
+
+  <style>
+    :root {
+      --bleu: #236f83;
+      --bleu-fonce: #164e60;
+      --vert: #62a86b;
+      --jaune: #f3c94f;
+      --rouge: #e77668;
+      --fond: #eef7f6;
+      --texte: #263b42;
+      --blanc: #fff;
+      --ombre: 0 12px 32px rgba(35, 83, 96, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      color: var(--texte);
+      background:
+        radial-gradient(circle at 10% 5%, #d7eddf 0, transparent 25rem),
+        linear-gradient(180deg, #eef7f6, #f8fbf8);
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.55;
+    }
+
+    button,
+    input,
+    select {
+      font: inherit;
+    }
+
+    .page {
+      width: min(100% - 32px, 1000px);
+      margin: 0 auto;
+      padding: 28px 0 60px;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .logo {
+      display: grid;
+      width: 62px;
+      height: 62px;
+      flex: 0 0 62px;
+      place-items: center;
+      color: white;
+      background: linear-gradient(145deg, #75b978, #31869a);
+      border: 4px solid white;
+      border-radius: 50%;
+      box-shadow: var(--ombre);
+      font-size: 17px;
+      font-weight: 900;
+      letter-spacing: -1px;
+    }
+
+    .brand {
+      margin: 0;
+      color: var(--bleu-fonce);
+      font-size: 1.2rem;
+      letter-spacing: 0.08em;
+    }
+
+    .brand-subtitle {
+      margin: 2px 0 0;
+      color: #577078;
+      font-size: 0.92rem;
+    }
+
+    .hero,
+    .panel {
+      background: var(--blanc);
+      border: 1px solid #e2eeeb;
+      border-radius: 22px;
+      box-shadow: var(--ombre);
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: clamp(24px, 5vw, 48px);
+      margin-bottom: 22px;
+    }
+
+    .hero::after {
+      position: absolute;
+      right: -32px;
+      bottom: -55px;
+      width: 180px;
+      height: 180px;
+      content: "";
+      background: #e5f2e5;
+      border-radius: 50%;
+    }
+
+    .eyebrow {
+      margin: 0 0 8px;
+      color: var(--vert);
+      font-size: 0.8rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      position: relative;
+      z-index: 1;
+      max-width: 650px;
+      margin: 0;
+      color: var(--bleu-fonce);
+      font-size: clamp(2rem, 6vw, 3.5rem);
+      line-height: 1.08;
+    }
+
+    .hero-copy {
+      position: relative;
+      z-index: 1;
+      max-width: 650px;
+      margin: 16px 0 0;
+      font-size: 1.08rem;
+    }
+
+    .color-path {
+      display: flex;
+      gap: 8px;
+      margin-top: 24px;
+    }
+
+    .color-path span {
+      width: 38px;
+      height: 12px;
+      border-radius: 99px;
+    }
+
+    .color-path .red { background: var(--rouge); }
+    .color-path .yellow { background: var(--jaune); }
+    .color-path .green { background: var(--vert); }
+
+    .panel {
+      padding: clamp(20px, 4vw, 34px);
+      margin-bottom: 22px;
+    }
+
+    .panel h2 {
+      margin: 0 0 8px;
+      color: var(--bleu-fonce);
+      font-size: 1.45rem;
+    }
+
+    .intro {
+      margin: 0 0 22px;
+      color: #5a7076;
+    }
+
+    .rules {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin: 18px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .rules li {
+      padding: 14px;
+      background: #f5f9f7;
+      border-radius: 14px;
+      font-size: 0.93rem;
+    }
+
+    .rules strong {
+      display: block;
+      margin-bottom: 4px;
+      color: var(--bleu);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .field {
+      margin-bottom: 18px;
+    }
+
+    .field label,
+    .field-label {
+      display: block;
+      margin-bottom: 7px;
+      font-weight: 700;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    select {
+      width: 100%;
+      min-height: 46px;
+      padding: 10px 12px;
+      color: var(--texte);
+      background: white;
+      border: 1px solid #cbdad9;
+      border-radius: 10px;
+    }
+
+    input:focus,
+    select:focus,
+    button:focus-visible {
+      outline: 3px solid #9bd0d0;
+      outline-offset: 2px;
+    }
+
+    .player-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .player-card {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 12px;
+      padding: 14px;
+      background: #f6faf8;
+      border: 1px solid #e4eeea;
+      border-radius: 14px;
+    }
+
+    .player-card h3 {
+      grid-column: 1 / -1;
+      margin: 0;
+      color: var(--bleu);
+      font-size: 1rem;
+    }
+
+    .player-card label {
+      display: block;
+      margin-bottom: 5px;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .player-card input,
+    .player-card select {
+      width: 100%;
+      min-height: 42px;
+      padding: 8px;
+      border: 1px solid #cbdad9;
+      border-radius: 9px;
+      background: white;
+    }
+
+    .color-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .color-option {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 12px;
+      background: #f6faf8;
+      border: 1px solid #e4eeea;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .color-option input {
+      accent-color: var(--bleu);
+    }
+
+    .color-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+    }
+
+    .green-dot { background: var(--vert); }
+    .red-dot { background: var(--rouge); }
+    .yellow-dot { background: var(--jaune); }
+
+    .hint {
+      margin: 7px 0 0;
+      color: #63777d;
+      font-size: 0.88rem;
+    }
+
+    .start-button {
+      display: block;
+      width: 100%;
+      min-height: 56px;
+      margin-top: 8px;
+      color: white;
+      background: var(--bleu);
+      border: 0;
+      border-radius: 14px;
+      cursor: pointer;
+      font-size: 1.1rem;
+      font-weight: 800;
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    .start-button:hover {
+      background: var(--bleu-fonce);
+      transform: translateY(-1px);
+    }
+
+    .message {
+      margin: 14px 0 0;
+      padding: 12px 14px;
+      background: #edf7f2;
+      border-radius: 10px;
+    }
+
+    .message:empty {
+      display: none;
+    }
+
+    footer {
+      padding: 10px;
+      color: #60757a;
+      text-align: center;
+      font-size: 0.88rem;
+    }
+
+    @media (max-width: 700px) {
+      .rules {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .form-grid {
+        grid-template-columns: 1fr;
+        gap: 0;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .rules {
+        grid-template-columns: 1fr;
+      }
+
+      .player-card {
+        grid-template-columns: 1fr;
+      }
+
+      .player-card h3 {
+        grid-column: auto;
+      }
+
+      .page {
+        width: min(100% - 20px, 1000px);
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="page">
+    <header>
+      <div class="logo" aria-label="Logo KI T TOI">KI T TOI</div>
+      <div>
+        <p class="brand">KI T TOI</p>
+        <p class="brand-subtitle">Le jeu pour parler du handicap ensemble</p>
+      </div>
+    </header>
+
+    <section class="hero" aria-labelledby="welcome-title">
+      <p class="eyebrow">Jouons ensemble !</p>
+      <h1 id="welcome-title">Le handicap, on en parle en jouant.</h1>
+      <p class="hero-copy">
+        Lancez-vous dans une partie de KI T TOI : avancez sur le plateau,
+        découvrez des questions et des défis, et apprenez les uns des autres.
+      </p>
+      <div class="color-path" aria-hidden="true">
+        <span class="red"></span>
+        <span class="yellow"></span>
+        <span class="green"></span>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="rules-title">
+      <h2 id="rules-title">Comment jouer ?</h2>
+      <p class="intro">Quelques étapes simples pour démarrer la partie.</p>
+
+      <ol class="rules">
+        <li><strong>1. Lancez le dé</strong>Avancez du nombre de cases indiqué.</li>
+        <li><strong>2. Regardez la couleur</strong>Prenez une carte de la couleur de votre case.</li>
+        <li><strong>3. Jouez ensemble</strong>Répondez à une question ou relevez un défi.</li>
+        <li><strong>4. À vous de jouer !</strong>Le premier joueur arrivé à la fin gagne.</li>
+      </ol>
+    </section>
+
+    <form id="setup-form" class="panel">
+      <h2>Préparons la partie</h2>
+      <p class="intro">Choisissez les options qui vous conviennent.</p>
+
+      <div class="form-grid">
+        <div class="field">
+          <label for="player-count">Nombre de joueurs ou d’équipes</label>
+          <select id="player-count" name="playerCount">
+            <option value="2">2</option>
+            <option value="3">3</option>
+            <option value="4" selected>4</option>
+            <option value="5">5</option>
+            <option value="6">6</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="dice-mode">Lancer du dé</label>
+          <select id="dice-mode" name="diceMode">
+            <option value="virtual">Dé virtuel</option>
+            <option value="manual">Dé manuel</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="board-length">Longueur du jeu : <span id="length-value">30</span> cases</label>
+          <input id="board-length" name="boardLength" type="range" min="15" max="50" value="30">
+          <p class="hint">Choisissez un parcours de 15 à 50 cases.</p>
+        </div>
+
+        <div class="field">
+          <label for="game-type">Type de partie</label>
+          <select id="game-type" name="gameType">
+            <option value="all">Tous les handicaps</option>
+            <option value="tsa">Troubles du spectre de l’autisme (TSA)</option>
+            <option value="invisible">Handicaps invisibles</option>
+            <option value="motor">Handicaps moteurs</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field">
+        <span class="field-label">Couleurs des cases à inclure</span>
+        <div class="color-options">
+          <label class="color-option">
+            <input type="checkbox" name="caseColors" value="green" checked>
+            <span class="color-dot green-dot"></span>
+            Vertes
+          </label>
+          <label class="color-option">
+            <input type="checkbox" name="caseColors" value="red" checked>
+            <span class="color-dot red-dot"></span>
+            Rouges
+          </label>
+          <label class="color-option">
+            <input type="checkbox" name="caseColors" value="yellow" checked>
+            <span class="color-dot yellow-dot"></span>
+            Jaunes
+          </label>
+        </div>
+        <p class="hint">Il faut garder au moins une couleur de cases.</p>
+      </div>
+
+      <div class="field">
+        <span class="field-label">Joueurs ou équipes</span>
+        <div id="player-list" class="player-list"></div>
+        <p class="hint">Choisissez un nom, une couleur et un âge pour chaque joueur ou équipe.</p>
+      </div>
+
+      <button class="start-button" type="submit">Commencer la partie</button>
+      <p id="form-message" class="message" role="status" aria-live="polite"></p>
+    </form>
+
+    <footer>
+      KI T TOI — Jouer, découvrir et échanger autour du handicap.
+    </footer>
+  </main>
+
+  <script>
+    const playerCount = document.querySelector("#player-count");
+    const playerList = document.querySelector("#player-list");
+    const boardLength = document.querySelector("#board-length");
+    const lengthValue = document.querySelector("#length-value");
+    const form = document.querySelector("#setup-form");
+    const message = document.querySelector("#form-message");
+    const caseColorInputs = [...document.querySelectorAll('input[name="caseColors"]')];
+
+    const playerColors = [
+      { name: "Bleu", value: "#3985b5" },
+      { name: "Rouge", value: "#e77668" },
+      { name: "Vert", value: "#62a86b" },
+      { name: "Jaune", value: "#e6b92f" },
+      { name: "Violet", value: "#9272b5" },
+      { name: "Orange", value: "#e99448" }
+    ];
+
+    function renderPlayers() {
+      const count = Number(playerCount.value);
+      playerList.innerHTML = "";
+
+      for (let i = 0; i < count; i++) {
+        const card = document.createElement("div");
+        card.className = "player-card";
+
+        const heading = document.createElement("h3");
+        heading.textContent = `Joueur / équipe ${i + 1}`;
+
+        const nameLabel = document.createElement("label");
+        nameLabel.textContent = "Nom";
+        const nameInput = document.createElement("input");
+        nameInput.type = "text";
+        nameInput.name = `playerName${i + 1}`;
+        nameInput.placeholder = `Joueur ${i + 1}`;
+        nameInput.maxLength = 24;
+
+        const colorLabel = document.createElement("label");
+        colorLabel.textContent = "Couleur";
+        const colorSelect = document.createElement("select");
+        colorSelect.name = `playerColor${i + 1}`;
+        colorSelect.setAttribute("aria-label", `Couleur du joueur ${i + 1}`);
+
+        playerColors.forEach((color) => {
+          const option = document.createElement("option");
+          option.value = color.value;
+          option.textContent = color.name;
+          colorSelect.appendChild(option);
+        });
+        colorSelect.selectedIndex = i;
+
+        const ageLabel = document.createElement("label");
+        ageLabel.textContent = "Âge";
+        const ageInput = document.createElement("input");
+        ageInput.type = "number";
+        ageInput.name = `playerAge${i + 1}`;
+        ageInput.min = "1";
+        ageInput.max = "120";
+        ageInput.placeholder = "Âge";
+
+        const nameWrap = document.createElement("div");
+        nameWrap.append(nameLabel, nameInput);
+
+        const colorWrap = document.createElement("div");
+        colorWrap.append(colorLabel, colorSelect);
+
+        const ageWrap = document.createElement("div");
+        ageWrap.append(ageLabel, ageInput);
+
+        card.append(heading, nameWrap, colorWrap, ageWrap);
+        playerList.appendChild(card);
+      }
+    }
+
+    playerCount.addEventListener("change", renderPlayers);
+
+    boardLength.addEventListener("input", () => {
+      lengthValue.textContent = boardLength.value;
+    });
+
+    caseColorInputs.forEach((input) => {
+      input.addEventListener("change", () => {
+        const checked = caseColorInputs.filter((checkbox) => checkbox.checked);
+        if (checked.length === 0) {
+          input.checked = true;
+          message.textContent = "Gardez au moins une couleur de cases.";
+        } else {
+          message.textContent = "";
+        }
+      });
+    });
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+
+      const players = [...playerList.querySelectorAll(".player-card")].map((card, index) => ({
+        name: card.querySelector('input[type="text"]').value.trim() || `Joueur ${index + 1}`,
+        color: card.querySelector('select').value,
+        age: card.querySelector('input[type="number"]').value
+          ? Number(card.querySelector('input[type="number"]').value)
+          : null
+      }));
+
+      const config = {
+        players,
+        diceMode: document.querySelector("#dice-mode").value,
+        boardLength: Number(boardLength.value),
+        caseColors: caseColorInputs.filter((input) => input.checked).map((input) => input.value),
+        gameType: document.querySelector("#game-type").value
+      };
+
+      message.textContent =
+        `Configuration prête : ${players.length} joueur(s), ` +
+        `${config.boardLength} cases, dé ${config.diceMode === "virtual" ? "virtuel" : "manuel"}.`;
+
+      // La configuration est gardée pour la suite du jeu.
+      sessionStorage.setItem("kittoi-game-config", JSON.stringify(config));
+
+      console.log("Configuration de la partie :", config);
+    });
+
+    renderPlayers();
+  </script>
+</body>
+</html>
