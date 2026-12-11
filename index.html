@@ -331,7 +331,47 @@
     .message:empty {
       display: none;
     }
+<section id="game" class="panel" hidden aria-live="polite">
+  <h2>La partie est lancée !</h2>
 
+  <p id="turn-info" class="intro"></p>
+  <div id="board" class="board" aria-label="Plateau de jeu"></div>
+
+  <div class="game-controls">
+    <label id="manual-dice-wrap" for="manual-dice" hidden>
+      Résultat du dé :
+      <select id="manual-dice">
+        <option value="1">1</option>
+        <option value="2">2</option>
+        <option value="3">3</option>
+        <option value="4">4</option>
+        <option value="5">5</option>
+        <option value="6">6</option>
+      </select>
+    </label>
+
+    <button id="roll-button" class="start-button" type="button">
+      Lancer le dé
+    </button>
+
+    <button id="next-button" class="start-button" type="button" hidden>
+      Carte terminée — joueur suivant
+    </button>
+
+    <button id="restart-button" class="start-button secondary-button" type="button">
+      Recommencer la partie
+    </button>
+  </div>
+
+  <div id="card-box" class="card-box" hidden>
+    <p id="card-color" class="eyebrow"></p>
+    <h3 id="card-question"></h3>
+    <button id="answer-button" type="button">Afficher la réponse</button>
+    <p id="card-answer" hidden></p>
+  </div>
+
+  <p id="game-message" class="message" role="status"></p>
+</section>
     footer {
       padding: 10px;
       color: #60757a;
