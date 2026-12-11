@@ -13,19 +13,13 @@
       --vert: #62a86b;
       --jaune: #f3c94f;
       --rouge: #e77668;
-      --fond: #eef7f6;
       --texte: #263b42;
-      --blanc: #fff;
       --ombre: 0 12px 32px rgba(35, 83, 96, 0.12);
     }
 
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
 
-    [hidden] {
-      display: none !important;
-    }
+    [hidden] { display: none !important; }
 
     body {
       margin: 0;
@@ -37,15 +31,9 @@
       line-height: 1.55;
     }
 
-    button,
-    input,
-    select {
-      font: inherit;
-    }
+    button, input, select { font: inherit; }
 
-    button:focus-visible,
-    input:focus-visible,
-    select:focus-visible {
+    button:focus-visible, input:focus-visible, select:focus-visible {
       outline: 3px solid #9bd0d0;
       outline-offset: 2px;
     }
@@ -76,7 +64,6 @@
       box-shadow: var(--ombre);
       font-size: 17px;
       font-weight: 900;
-      letter-spacing: -1px;
     }
 
     .brand {
@@ -92,30 +79,16 @@
       font-size: 0.92rem;
     }
 
-    .hero,
-    .panel {
-      background: var(--blanc);
+    .hero, .panel {
+      background: white;
       border: 1px solid #e2eeeb;
       border-radius: 22px;
       box-shadow: var(--ombre);
     }
 
     .hero {
-      position: relative;
-      overflow: hidden;
       padding: clamp(24px, 5vw, 48px);
       margin-bottom: 22px;
-    }
-
-    .hero::after {
-      position: absolute;
-      right: -32px;
-      bottom: -55px;
-      width: 180px;
-      height: 180px;
-      content: "";
-      background: #e5f2e5;
-      border-radius: 50%;
     }
 
     .eyebrow {
@@ -128,8 +101,6 @@
     }
 
     h1 {
-      position: relative;
-      z-index: 1;
       max-width: 650px;
       margin: 0;
       color: var(--bleu-fonce);
@@ -137,26 +108,10 @@
       line-height: 1.08;
     }
 
-    .hero-copy {
-      position: relative;
-      z-index: 1;
-      max-width: 650px;
-      margin: 16px 0 0;
-      font-size: 1.08rem;
-    }
+    .hero-copy { max-width: 650px; margin: 16px 0 0; }
 
-    .color-path {
-      display: flex;
-      gap: 8px;
-      margin-top: 24px;
-    }
-
-    .color-path span {
-      width: 38px;
-      height: 12px;
-      border-radius: 99px;
-    }
-
+    .color-path { display: flex; gap: 8px; margin-top: 24px; }
+    .color-path span { width: 38px; height: 12px; border-radius: 99px; }
     .color-path .red { background: var(--rouge); }
     .color-path .yellow { background: var(--jaune); }
     .color-path .green { background: var(--vert); }
@@ -166,16 +121,8 @@
       margin-bottom: 22px;
     }
 
-    .panel h2 {
-      margin: 0 0 8px;
-      color: var(--bleu-fonce);
-      font-size: 1.45rem;
-    }
-
-    .intro {
-      margin: 0 0 22px;
-      color: #5a7076;
-    }
+    .panel h2 { margin: 0 0 8px; color: var(--bleu-fonce); }
+    .intro { margin: 0 0 22px; color: #5a7076; }
 
     .rules {
       display: grid;
@@ -193,11 +140,7 @@
       font-size: 0.93rem;
     }
 
-    .rules strong {
-      display: block;
-      margin-bottom: 4px;
-      color: var(--bleu);
-    }
+    .rules strong { display: block; color: var(--bleu); }
 
     .form-grid {
       display: grid;
@@ -205,43 +148,26 @@
       gap: 18px;
     }
 
-    .field {
-      margin-bottom: 18px;
-    }
+    .field { margin-bottom: 18px; }
+    .field > label, .field-label { display: block; margin-bottom: 7px; font-weight: 700; }
 
-    .field label,
-    .field-label {
-      display: block;
-      margin-bottom: 7px;
-      font-weight: 700;
-    }
-
-    input[type="text"],
-    input[type="number"],
-    input[type="range"],
-    select {
+    input[type="text"], input[type="number"], select {
       width: 100%;
-      min-height: 46px;
-      padding: 10px 12px;
+      min-height: 44px;
+      padding: 9px 11px;
       color: var(--texte);
       background: white;
       border: 1px solid #cbdad9;
       border-radius: 10px;
     }
 
-    input[type="range"] {
-      padding: 8px 0;
-      accent-color: var(--bleu);
-    }
+    input[type="range"] { width: 100%; accent-color: var(--bleu); }
 
-    .player-list {
-      display: grid;
-      gap: 12px;
-    }
+    .player-list { display: grid; gap: 12px; }
 
     .player-card {
       display: grid;
-      grid-template-columns: 1fr 1fr 1fr;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 12px;
       padding: 14px;
       background: #f6faf8;
@@ -263,21 +189,7 @@
       font-weight: 700;
     }
 
-    .player-card input,
-    .player-card select {
-      width: 100%;
-      min-height: 42px;
-      padding: 8px;
-      border: 1px solid #cbdad9;
-      border-radius: 9px;
-      background: white;
-    }
-
-    .color-options {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
+    .color-options { display: flex; flex-wrap: wrap; gap: 10px; }
 
     .color-option {
       display: inline-flex;
@@ -290,54 +202,29 @@
       cursor: pointer;
     }
 
-    .color-option input {
-      accent-color: var(--bleu);
-    }
-
-    .color-dot {
-      width: 14px;
-      height: 14px;
-      border-radius: 50%;
-    }
-
+    .color-dot { width: 14px; height: 14px; border-radius: 50%; }
     .green-dot { background: var(--vert); }
     .red-dot { background: var(--rouge); }
     .yellow-dot { background: var(--jaune); }
 
-    .hint {
-      margin: 7px 0 0;
-      color: #63777d;
-      font-size: 0.88rem;
-    }
+    .hint { margin: 7px 0 0; color: #63777d; font-size: 0.88rem; }
 
     .start-button {
       display: block;
       width: 100%;
-      min-height: 56px;
+      min-height: 52px;
       margin-top: 8px;
       color: white;
       background: var(--bleu);
       border: 0;
       border-radius: 14px;
       cursor: pointer;
-      font-size: 1.1rem;
       font-weight: 800;
-      transition: background 0.2s, transform 0.2s;
     }
 
-    .start-button:hover {
-      background: var(--bleu-fonce);
-      transform: translateY(-1px);
-    }
+    .start-button:hover { background: var(--bleu-fonce); }
 
-    .secondary-button {
-      color: var(--bleu);
-      background: #eaf4f2;
-    }
-
-    .secondary-button:hover {
-      color: white;
-    }
+    .secondary-button { color: var(--bleu); background: #eaf4f2; }
 
     .message {
       margin: 14px 0 0;
@@ -346,11 +233,8 @@
       border-radius: 10px;
     }
 
-    .message:empty {
-      display: none;
-    }
+    .message:empty { display: none; }
 
-    /* Plateau */
     .board {
       display: grid;
       grid-template-columns: repeat(5, minmax(0, 1fr));
@@ -365,31 +249,16 @@
       place-items: center;
       overflow: hidden;
       border-radius: 12px;
-      color: #263b42;
       font-weight: 800;
     }
 
     .cell.green { background: #d6ebd6; }
     .cell.yellow { background: #faedbd; }
     .cell.red { background: #f5d2cc; }
-    .cell.start,
-    .cell.finish { outline: 3px solid var(--bleu); }
+    .cell.start, .cell.finish { outline: 3px solid var(--bleu); }
 
-    .cell-number {
-      position: absolute;
-      top: 3px;
-      left: 6px;
-      font-size: 0.72rem;
-      opacity: 0.7;
-    }
-
-    .pawns {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 3px;
-      padding: 12px 2px 2px;
-    }
+    .cell-number { position: absolute; top: 3px; left: 6px; font-size: 0.72rem; }
+    .pawns { display: flex; flex-wrap: wrap; justify-content: center; gap: 3px; padding-top: 12px; }
 
     .pawn {
       display: grid;
@@ -403,20 +272,20 @@
       box-shadow: 0 1px 4px #0003;
     }
 
-    .game-controls {
-      display: grid;
-      gap: 10px;
-      margin-top: 16px;
+    .dice-result {
+      margin: 14px 0;
+      padding: 16px;
+      color: var(--bleu-fonce);
+      background: #eaf4f2;
+      border-radius: 14px;
+      text-align: center;
+      font-size: 1.3rem;
+      font-weight: 800;
     }
 
-    .game-controls label {
-      font-weight: 700;
-    }
-
-    .game-controls select {
-      width: auto;
-      min-width: 80px;
-    }
+    .game-controls { display: grid; gap: 10px; margin-top: 16px; }
+    .game-controls label { font-weight: 700; }
+    .game-controls select { width: auto; min-width: 80px; }
 
     .card-box {
       margin-top: 20px;
@@ -426,77 +295,30 @@
       border-radius: 16px;
     }
 
-    .card-box h3 {
-      color: var(--bleu-fonce);
-    }
+    .card-box h3 { color: var(--bleu-fonce); }
 
     .card-box button {
       padding: 10px 14px;
-      border: 0;
-      border-radius: 10px;
       color: white;
       background: var(--bleu);
+      border: 0;
+      border-radius: 10px;
       cursor: pointer;
     }
 
-    footer {
-      padding: 10px;
-      color: #60757a;
-      text-align: center;
-      font-size: 0.88rem;
-    }
+    footer { padding: 10px; color: #60757a; text-align: center; font-size: 0.88rem; }
 
     @media (max-width: 700px) {
-      .rules {
-        grid-template-columns: repeat(2, 1fr);
-      }
-
-      .form-grid {
-        grid-template-columns: 1fr;
-        gap: 0;
-      }
+      .rules { grid-template-columns: repeat(2, 1fr); }
+      .form-grid { grid-template-columns: 1fr; gap: 0; }
     }
 
     @media (max-width: 480px) {
-      .rules,
-      .player-card {
-        grid-template-columns: 1fr;
-      }
-
-      .player-card h3 {
-        grid-column: auto;
-      }
-
-      .page {
-        width: min(100% - 20px, 1000px);
-      }
-
-      .board {
-        gap: 5px;
-      }
-
-      .cell {
-        min-height: 48px;
-        border-radius: 9px;
-        font-size: 0.85rem;
-      }
-
-      .pawn {
-        width: 20px;
-        height: 20px;
-      }
-
-      .dice-result {
-        margin: 14px 0;
-        padding: 16px;
-        color: var(--bleu-fonce);
-        background: #eaf4f2;
-        border: 2px solid #c8e1dc;
-        border-radius: 14px;
-        text-align: center;
-        font-size: 1.5rem;
-        font-weight: 800;
-      }
+      .rules, .player-card { grid-template-columns: 1fr; }
+      .player-card h3 { grid-column: auto; }
+      .board { gap: 5px; }
+      .cell { min-height: 48px; font-size: 0.85rem; }
+      .pawn { width: 20px; height: 20px; }
     }
   </style>
 </head>
@@ -511,28 +333,26 @@
       </div>
     </header>
 
-    <section class="hero" aria-labelledby="welcome-title">
+    <section class="hero">
       <p class="eyebrow">Jouons ensemble !</p>
-      <h1 id="welcome-title">Le handicap, on en parle en jouant.</h1>
+      <h1>Le handicap, on en parle en jouant.</h1>
       <p class="hero-copy">
-        Lancez-vous dans une partie de KI T TOI : avancez sur le plateau,
-        découvrez des questions et des défis, et apprenez les uns des autres.
+        Avancez sur le plateau, découvrez des questions et des défis,
+        et apprenez les uns des autres.
       </p>
       <div class="color-path" aria-hidden="true">
-        <span class="red"></span>
-        <span class="yellow"></span>
-        <span class="green"></span>
+        <span class="red"></span><span class="yellow"></span><span class="green"></span>
       </div>
     </section>
 
-    <section class="panel" aria-labelledby="rules-title">
-      <h2 id="rules-title">Comment jouer ?</h2>
-      <p class="intro">Quelques étapes simples pour démarrer la partie.</p>
+    <section class="panel">
+      <h2>Comment jouer ?</h2>
+      <p class="intro">Lancez le dé, tirez une carte de la couleur de votre case et jouez ensemble.</p>
       <ol class="rules">
         <li><strong>1. Lancez le dé</strong>Avancez du nombre de cases indiqué.</li>
-        <li><strong>2. Regardez la couleur</strong>Prenez une carte de la couleur de votre case.</li>
-        <li><strong>3. Jouez ensemble</strong>Répondez à une question ou relevez un défi.</li>
-        <li><strong>4. À vous de jouer !</strong>Le premier joueur arrivé à la fin gagne.</li>
+        <li><strong>2. Regardez la couleur</strong>Prenez une carte correspondante.</li>
+        <li><strong>3. Jouez ensemble</strong>Répondez ou relevez un défi.</li>
+        <li><strong>4. À vous de jouer !</strong>Le premier arrivé à la fin gagne.</li>
       </ol>
     </section>
 
@@ -544,10 +364,8 @@
         <div class="field">
           <label for="player-count">Nombre de joueurs ou d’équipes</label>
           <select id="player-count" name="playerCount">
-            <option value="2">2</option>
-            <option value="3">3</option>
-            <option value="4" selected>4</option>
-            <option value="5">5</option>
+            <option value="2">2</option><option value="3">3</option>
+            <option value="4" selected>4</option><option value="5">5</option>
             <option value="6">6</option>
           </select>
         </div>
@@ -561,11 +379,8 @@
         </div>
 
         <div class="field">
-          <label for="board-length">
-            Longueur du jeu : <span id="length-value">30</span> cases
-          </label>
+          <label for="board-length">Longueur du jeu : <span id="length-value">30</span> cases</label>
           <input id="board-length" name="boardLength" type="range" min="15" max="50" value="30">
-          <p class="hint">Choisissez un parcours de 15 à 50 cases.</p>
         </div>
 
         <div class="field">
@@ -582,53 +397,38 @@
       <div class="field">
         <span class="field-label">Couleurs des cases à inclure</span>
         <div class="color-options">
-          <label class="color-option">
-            <input type="checkbox" name="caseColors" value="green" checked>
-            <span class="color-dot green-dot"></span>
-            Vertes
-          </label>
-          <label class="color-option">
-            <input type="checkbox" name="caseColors" value="red" checked>
-            <span class="color-dot red-dot"></span>
-            Rouges
-          </label>
-          <label class="color-option">
-            <input type="checkbox" name="caseColors" value="yellow" checked>
-            <span class="color-dot yellow-dot"></span>
-            Jaunes
-          </label>
+          <label class="color-option"><input type="checkbox" name="caseColors" value="green" checked><span class="color-dot green-dot"></span>Vertes</label>
+          <label class="color-option"><input type="checkbox" name="caseColors" value="red" checked><span class="color-dot red-dot"></span>Rouges</label>
+          <label class="color-option"><input type="checkbox" name="caseColors" value="yellow" checked><span class="color-dot yellow-dot"></span>Jaunes</label>
         </div>
-        <p class="hint">Il faut garder au moins une couleur de cases.</p>
+        <p class="hint">Gardez au moins une couleur de cases.</p>
       </div>
 
       <div class="field">
         <span class="field-label">Joueurs ou équipes</span>
         <div id="player-list" class="player-list"></div>
-        <p class="hint">Choisissez un nom, une couleur et un âge pour chaque joueur ou équipe.</p>
       </div>
 
       <button class="start-button" type="submit">Commencer la partie</button>
       <p id="form-message" class="message" role="status" aria-live="polite"></p>
     </form>
 
-    <section id="game" class="panel" hidden aria-live="polite">
+    <section id="game" class="panel" hidden>
       <h2>La partie est lancée !</h2>
       <p id="turn-info" class="intro"></p>
-      <div id="dice-result" class="dice-result" aria-live="polite">
-  🎲 Le résultat du dé apparaîtra ici
-</div>
       <div id="board" class="board" aria-label="Plateau de jeu"></div>
+
+      <div id="dice-result" class="dice-result" aria-live="polite">
+        🎲 Le résultat du dé apparaîtra ici
+      </div>
 
       <div class="game-controls">
         <label id="manual-dice-wrap" for="manual-dice" hidden>
           Résultat du dé :
           <select id="manual-dice">
-            <option value="1">1</option>
-            <option value="2">2</option>
-            <option value="3">3</option>
-            <option value="4">4</option>
-            <option value="5">5</option>
-            <option value="6">6</option>
+            <option value="1">1</option><option value="2">2</option>
+            <option value="3">3</option><option value="4">4</option>
+            <option value="5">5</option><option value="6">6</option>
           </select>
         </label>
 
@@ -648,12 +448,10 @@
         <p id="card-answer" hidden></p>
       </div>
 
-      <p id="game-message" class="message" role="status"></p>
+      <p id="game-message" class="message" role="status" aria-live="polite"></p>
     </section>
 
-    <footer>
-      KI T TOI — Jouer, découvrir et échanger autour du handicap.
-    </footer>
+    <footer>KI T TOI — Jouer, découvrir et échanger autour du handicap.</footer>
   </main>
 
   <script>
@@ -672,10 +470,9 @@
     ];
 
     function renderPlayers() {
-      const count = Number(playerCount.value);
       playerList.innerHTML = "";
 
-      for (let i = 0; i < count; i++) {
+      for (let i = 0; i < Number(playerCount.value); i++) {
         const card = document.createElement("div");
         card.className = "player-card";
 
@@ -712,10 +509,8 @@
 
         const nameWrap = document.createElement("div");
         nameWrap.append(nameLabel, nameInput);
-
         const colorWrap = document.createElement("div");
         colorWrap.append(colorLabel, colorSelect);
-
         const ageWrap = document.createElement("div");
         ageWrap.append(ageLabel, ageInput);
 
@@ -725,7 +520,6 @@
     }
 
     playerCount.addEventListener("change", renderPlayers);
-
     boardLength.addEventListener("input", () => {
       lengthValue.textContent = boardLength.value;
     });
@@ -733,6 +527,6 @@
     renderPlayers();
   </script>
 
-  <script src="app.js"></script>
+  <script src="./app.js"></script>
 </body>
 </html>
