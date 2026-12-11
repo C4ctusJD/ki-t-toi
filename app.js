@@ -1,11 +1,11 @@
 "use strict";
 
-// Éléments de la page
 const form = document.querySelector("#setup-form");
 const game = document.querySelector("#game");
 const board = document.querySelector("#board");
 const turnInfo = document.querySelector("#turn-info");
 const gameMessage = document.querySelector("#game-message");
+const formMessage = document.querySelector("#form-message");
 const diceResult = document.querySelector("#dice-result");
 
 const rollButton = document.querySelector("#roll-button");
@@ -21,8 +21,6 @@ const cardQuestion = document.querySelector("#card-question");
 const cardAnswer = document.querySelector("#card-answer");
 const answerButton = document.querySelector("#answer-button");
 
-const formMessage = document.querySelector("#form-message");
-
 let config = null;
 let cards = [];
 let currentPlayer = 0;
@@ -35,61 +33,54 @@ const colorNames = {
   red: "Rouge — Petit défi !"
 };
 
-// Charge les cartes depuis data/questions.json
 async function loadCards() {
-  const response = await fetch("data/questions.json");
+  // Chemin relatif au dossier du jeu sur GitHub Pages.
+  const response = await fetch("./data/questions.json");
 
   if (!response.ok) {
-    throw new Error("Impossible de charger data/questions.json");
+    throw new Error(`Chargement des cartes impossible (${response.status}).`);
   }
 
   const data = await response.json();
 
   if (!Array.isArray(data)) {
-    throw new Error("Le fichier questions.json doit contenir une liste de cartes.");
+    throw new Error("questions.json doit contenir une liste de cartes.");
   }
 
   return data;
 }
 
-// Sélectionne une carte de la couleur demandée
 function drawCard(color) {
   const matchingCards = cards.filter((card) => {
-    const matchesColor = card.color === color;
-    const matchesType =
+    if (!card || card.color !== color) return false;
+
+    return (
       config.gameType === "all" ||
       !Array.isArray(card.types) ||
-      card.types.includes(config.gameType);
-
-    return matchesColor && matchesType;
+      card.types.includes(config.gameType)
+    );
   });
 
-  // Si aucune carte ne correspond au type, on prend une carte de la couleur.
   const availableCards = matchingCards.length
     ? matchingCards
-    : cards.filter((card) => card.color === color);
+    : cards.filter((card) => card && card.color === color);
 
-  if (availableCards.length === 0) {
-    return null;
-  }
+  if (availableCards.length === 0) return null;
 
   return availableCards[Math.floor(Math.random() * availableCards.length)];
 }
 
-// Affiche le plateau et les pions
 function renderBoard() {
-  board.innerHTML = "";
+  board.replaceChildren();
 
   for (let position = 0; position <= config.boardLength; position++) {
     const cell = document.createElement("div");
-
     const isStart = position === 0;
     const isFinish = position === config.boardLength;
 
-    let color = "";
-    if (!isStart && !isFinish) {
-      color = config.caseColors[(position - 1) % config.caseColors.length];
-    }
+    const color = isStart || isFinish
+      ? ""
+      : config.caseColors[(position - 1) % config.caseColors.length];
 
     cell.className = [
       "cell",
@@ -105,8 +96,6 @@ function renderBoard() {
       : isFinish
         ? "Arrivée"
         : String(position);
-
-    cell.appendChild(number);
 
     const pawns = document.createElement("div");
     pawns.className = "pawns";
@@ -125,12 +114,11 @@ function renderBoard() {
       pawns.appendChild(pawn);
     });
 
-    cell.appendChild(pawns);
+    cell.append(number, pawns);
     board.appendChild(cell);
   }
 }
 
-// Met à jour l’indication du joueur actif
 function updateTurnInfo() {
   const player = config.players[currentPlayer];
 
@@ -138,39 +126,27 @@ function updateTurnInfo() {
     `Au tour de ${player.name} — case ${positions[currentPlayer]} sur ${config.boardLength}.`;
 }
 
-// Affiche la carte tirée
 function showCard(card) {
   cardBox.hidden = false;
+  cardAnswer.hidden = true;
+  answerButton.hidden = false;
+  answerButton.textContent = "Afficher la réponse";
 
   if (!card) {
-    cardColor.textContent = "Aucune carte disponible";
+    cardColor.textContent = "Pas de carte disponible";
     cardQuestion.textContent =
-      "Ajoutez une carte de cette couleur dans data/questions.json.";
+      "Vérifie que data/questions.json contient des cartes de cette couleur.";
     cardAnswer.textContent = "";
-    cardAnswer.hidden = true;
     answerButton.hidden = true;
     return;
   }
 
   cardColor.textContent = colorNames[card.color] || "Carte";
-  cardQuestion.textContent = card.question || "Question manquante dans le fichier JSON.";
+  cardQuestion.textContent = card.question || "Question manquante.";
   cardAnswer.textContent = card.answer || "Réponse non renseignée.";
-  cardAnswer.hidden = true;
-  answerButton.hidden = false;
-  answerButton.textContent = "Afficher la réponse";
 }
 
-// Démarre une nouvelle partie à partir de la configuration enregistrée
 function startGame() {
-  const savedConfig = sessionStorage.getItem("kittoi-game-config");
-
-  if (!savedConfig) {
-    formMessage.textContent = "La configuration de la partie est introuvable.";
-    return;
-  }
-
-  config = JSON.parse(savedConfig);
-
   positions = config.players.map(() => 0);
   currentPlayer = 0;
   gameOver = false;
@@ -191,7 +167,61 @@ function startGame() {
   game.scrollIntoView({ behavior: "smooth" });
 }
 
-// Lance le dé et fait avancer le joueur
+form.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  formMessage.textContent = "";
+
+  const playerCards = [...document.querySelectorAll(".player-card")];
+
+  if (playerCards.length < 2) {
+    formMessage.textContent = "Il faut au moins 2 joueurs ou équipes.";
+    return;
+  }
+
+  const players = playerCards.map((playerCard, index) => {
+    const nameInput = playerCard.querySelector('input[type="text"]');
+    const ageInput = playerCard.querySelector('input[type="number"]');
+    const colorSelect = playerCard.querySelector("select");
+
+    return {
+      name: nameInput?.value.trim() || `Joueur ${index + 1}`,
+      color: colorSelect?.value || "#3985b5",
+      age: ageInput?.value ? Number(ageInput.value) : null
+    };
+  });
+
+  const caseColors = [
+    ...document.querySelectorAll('input[name="caseColors"]:checked')
+  ].map((input) => input.value);
+
+  if (caseColors.length === 0) {
+    formMessage.textContent = "Choisis au moins une couleur de cases.";
+    return;
+  }
+
+  config = {
+    players,
+    diceMode: document.querySelector("#dice-mode").value,
+    boardLength: Number(document.querySelector("#board-length").value),
+    caseColors,
+    gameType: document.querySelector("#game-type").value
+  };
+
+  sessionStorage.setItem("kittoi-game-config", JSON.stringify(config));
+
+  // La partie démarre tout de suite : le chargement des cartes ne la bloque pas.
+  cards = [];
+  startGame();
+
+  try {
+    cards = await loadCards();
+  } catch (error) {
+    console.error("Erreur de chargement de questions.json :", error);
+    gameMessage.textContent =
+      "La partie a démarré, mais les cartes n’ont pas pu être chargées. Vérifie le fichier data/questions.json.";
+  }
+});
+
 rollButton.addEventListener("click", () => {
   if (!config || gameOver) return;
 
@@ -211,8 +241,8 @@ rollButton.addEventListener("click", () => {
   const player = config.players[currentPlayer];
 
   if (positions[currentPlayer] >= config.boardLength) {
-    gameMessage.textContent = `🎉 ${player.name} a gagné la partie !`;
     gameOver = true;
+    gameMessage.textContent = `🎉 ${player.name} a gagné la partie !`;
     rollButton.hidden = true;
     nextButton.hidden = true;
     cardBox.hidden = true;
@@ -225,23 +255,19 @@ rollButton.addEventListener("click", () => {
 
   updateTurnInfo();
 
-  const color = config.caseColors[
-    (positions[currentPlayer] - 1) % config.caseColors.length
-  ];
+  const landedColor =
+    config.caseColors[(positions[currentPlayer] - 1) % config.caseColors.length];
 
-  showCard(drawCard(color));
-
+  showCard(drawCard(landedColor));
   rollButton.hidden = true;
   nextButton.hidden = false;
 });
 
-// Affiche la réponse de la carte
 answerButton.addEventListener("click", () => {
   cardAnswer.hidden = false;
   answerButton.hidden = true;
 });
 
-// Passe au joueur suivant
 nextButton.addEventListener("click", () => {
   if (!config || gameOver) return;
 
@@ -251,63 +277,14 @@ nextButton.addEventListener("click", () => {
   nextButton.hidden = true;
   rollButton.hidden = false;
   gameMessage.textContent = "";
+  diceResult.textContent = "🎲 À vous de lancer le dé !";
 
   updateTurnInfo();
 });
 
-// Revient à la configuration
 restartButton.addEventListener("click", () => {
   game.hidden = true;
   form.hidden = false;
   formMessage.textContent = "";
   form.scrollIntoView({ behavior: "smooth" });
-});
-
-// Récupère la configuration et lance la partie
-form.addEventListener("submit", async (event) => {
-  event.preventDefault();
-  formMessage.textContent = "";
-
-  const playerCards = [...document.querySelectorAll(".player-card")];
-
-  const players = playerCards.map((playerCard, index) => {
-    const inputs = playerCard.querySelectorAll("input");
-    const nameInput = playerCard.querySelector('input[type="text"]');
-    const ageInput = playerCard.querySelector('input[type="number"]');
-    const colorSelect = playerCard.querySelector("select");
-
-    return {
-      name: nameInput.value.trim() || `Joueur ${index + 1}`,
-      color: colorSelect.value,
-      age: ageInput.value ? Number(ageInput.value) : null
-    };
-  });
-
-  const selectedColors = [
-    ...document.querySelectorAll('input[name="caseColors"]:checked')
-  ].map((input) => input.value);
-
-  if (selectedColors.length === 0) {
-    formMessage.textContent = "Choisissez au moins une couleur de cases.";
-    return;
-  }
-
-  config = {
-    players,
-    diceMode: document.querySelector("#dice-mode").value,
-    boardLength: Number(document.querySelector("#board-length").value),
-    caseColors: selectedColors,
-    gameType: document.querySelector("#game-type").value
-  };
-
-  sessionStorage.setItem("kittoi-game-config", JSON.stringify(config));
-
-  try {
-    cards = await loadCards();
-    startGame();
-  } catch (error) {
-    formMessage.textContent =
-      "Les cartes n’ont pas pu être chargées. Vérifiez data/questions.json.";
-    console.error(error);
-  }
 });
