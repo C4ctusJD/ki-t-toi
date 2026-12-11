@@ -15,6 +15,7 @@ const cardAnswer = document.querySelector("#card-answer");
 const answerButton = document.querySelector("#answer-button");
 const diceResult = document.querySelector("#dice-result");
 
+
 let config;
 let cards;
 let currentPlayer = 0;
@@ -180,6 +181,7 @@ rollButton.addEventListener("click", () => {
   const roll = config.diceMode === "manual"
     ? Number(manualDice.value)
     : Math.floor(Math.random() * 6) + 1;
+
   diceResult.textContent = `🎲 Le dé indique ${roll} !`;
 
   const oldPosition = positions[currentPlayer];
@@ -187,6 +189,30 @@ rollButton.addEventListener("click", () => {
     config.boardLength,
     oldPosition + roll
   );
+
+  renderBoard();
+
+  const player = config.players[currentPlayer];
+  gameMessage.textContent =
+    `${player.name} avance de ${roll} case${roll > 1 ? "s" : ""}.`;
+
+  if (positions[currentPlayer] >= config.boardLength) {
+    gameMessage.textContent = `🎉 ${player.name} a gagné la partie !`;
+    gameOver = true;
+    rollButton.hidden = true;
+    nextButton.hidden = true;
+    cardBox.hidden = true;
+    return;
+  }
+
+  const color = config.caseColors[
+    (positions[currentPlayer] - 1) % config.caseColors.length
+  ];
+
+  showCard(drawCard(color));
+  rollButton.hidden = true;
+  nextButton.hidden = false;
+});
 
   renderBoard();
 
