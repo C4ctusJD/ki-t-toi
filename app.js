@@ -13,6 +13,7 @@ const cardColor = document.querySelector("#card-color");
 const cardQuestion = document.querySelector("#card-question");
 const cardAnswer = document.querySelector("#card-answer");
 const answerButton = document.querySelector("#answer-button");
+const diceResult = document.querySelector("#dice-result");
 
 let config;
 let cards;
@@ -179,6 +180,7 @@ rollButton.addEventListener("click", () => {
   const roll = config.diceMode === "manual"
     ? Number(manualDice.value)
     : Math.floor(Math.random() * 6) + 1;
+  diceResult.textContent = `🎲 Le dé indique ${roll} !`;
 
   const oldPosition = positions[currentPlayer];
   positions[currentPlayer] = Math.min(
