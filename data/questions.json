@@ -1,1 +1,38 @@
-
+[
+  {
+    "color": "green",
+    "types": ["all", "tsa", "invisible", "motor"],
+    "question": "Vrai ou faux ? Parfois, ça ne se voit pas qu’une personne a un handicap.",
+    "answer": "Vrai. Certains handicaps sont invisibles et peuvent notamment toucher la mémoire, la concentration ou les relations avec les autres."
+  },
+  {
+    "color": "green",
+    "types": ["all", "tsa"],
+    "question": "Vrai ou faux ? Toutes les personnes autistes sont identiques.",
+    "answer": "Faux. Chaque personne autiste est différente, avec ses propres besoins, intérêts et capacités."
+  },
+  {
+    "color": "yellow",
+    "types": ["all", "motor"],
+    "question": "Mehdi se déplace en fauteuil roulant. Peut-il faire du sport avec toi ?",
+    "answer": "Oui. De nombreux sports peuvent être pratiqués avec du matériel ou des règles adaptés."
+  },
+  {
+    "color": "yellow",
+    "types": ["all", "tsa", "invisible"],
+    "question": "Pourquoi une personne peut-elle porter un casque anti-bruit ?",
+    "answer": "Le casque peut l’aider à s’isoler des bruits qui la gênent et à se sentir plus au calme."
+  },
+  {
+    "color": "red",
+    "types": ["all", "tsa", "invisible", "motor"],
+    "question": "Cite une façon de communiquer sans utiliser la parole.",
+    "answer": "Par exemple : les gestes, les images, les pictogrammes, la langue des signes ou une tablette de communication."
+  },
+  {
+    "color": "red",
+    "types": ["all", "tsa", "invisible", "motor"],
+    "question": "Fais deviner une émotion aux autres joueurs sans parler.",
+    "answer": "À vous de jouer ! Vous pouvez utiliser votre visage ou vos gestes."
+  }
+]
